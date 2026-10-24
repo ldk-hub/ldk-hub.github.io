@@ -1,7 +1,7 @@
 ldk:
   name        : "이동옥 (Lee Dong-ok)"
   avatar      : "/assets/images/profile.PNG"
-  bio         : "Senior Full-Stack & AI Systems Engineer (8+ Years)"
+  bio         : "9년 차 시니어 백엔드 엔지니어 · Java 17 / Spring Boot 3 / AI Engineering"
   location    : "Seoul, South Korea"
   links:
     - label: "Portfolio"
