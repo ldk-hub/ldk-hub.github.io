@@ -68,7 +68,7 @@
 ## 저장소 구조 & 로컬 실행
 
 - **테마 · 검색**: Jekyll (`ldk-hub/minimal-mistakes` 커스텀 다크 스킨) · Lunr 전체 본문 검색 · Atom RSS · Sitemap · Disqus 댓글
-- **자동 배포**: `main` 브랜치 푸시 시 GitHub Pages 자동 빌드·배포
+- **자동 배포**: `master` 브랜치 푸시 시 GitHub Pages 자동 빌드·배포
 
 ```text
 ldk-hub.github.io/
