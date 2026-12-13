@@ -31,8 +31,8 @@ toc: false
         <span class="pf-metric-lbl">Redis 캐시 단축 &amp; NoOp 무중단 폴백 (개발 실측)</span>
       </div>
       <div class="pf-metric-item">
-        <span class="pf-metric-val">620+ OSS</span>
-        <span class="pf-metric-lbl">AI위클리 5대 탭 무인 파이프라인 &amp; 공급망 보안 스캔</span>
+        <span class="pf-metric-val">630 OSS</span>
+        <span class="pf-metric-lbl">AI위클리 6대 탭·3D 무인 파이프라인 &amp; 공급망 보안 스캔</span>
       </div>
       <div class="pf-metric-item">
         <span class="pf-metric-val">1/30 Scan</span>
@@ -62,19 +62,19 @@ toc: false
         <h3 class="pf-mcard-title">AI위클리 (AI Weekly)</h3>
         <div class="pf-mcard-role">MIT 오픈소스 포크 후 1인 기획·개발·운영 (2026.07 ~ 현재)</div>
         <ul class="pf-mcard-bullets">
-          <li>8개 매체 결정적 수집 + 사실 필드 Hard Override(환각 0%) + <code>--validate</code> 품질 게이트</li>
-          <li>설치 진입점 정적 스캐너(<code>scan-install-entry.js</code>)로 공급망 악성 패키지 2건 탐지·차단</li>
-          <li>스타보드(620개 OSS 헤비·미들·라이트 3체급) 및 신규 <strong>점유율·성능(Benchmarks)</strong> 탭 구축</li>
-          <li>한/영(EN/KO) 실시간 전환, 로컬 북마크 및 옵시디언 볼트 자동 역동기화</li>
+          <li>10매체 결정적 수집(Scrapling 최우선+세션 폴백) + Hard Override(메타 변조 0건) + <code>--validate</code> 게이트</li>
+          <li>14종 설치 진입점 정적 스캐너(<code>scan-install-entry.js</code>)로 <code>tokentab</code> 원격 C2 드로퍼 실제 차단</li>
+          <li><strong>30초 브리핑</strong> + <strong>Benchmarks 2.0 파레토 콕핏</strong>(3출처 교차검증·19모델) + <strong>630개 활성 스타보드</strong>(130일 원장)</li>
+          <li>Obsidian/Pearl 글래스 스킨, Vite 8 SSR/JSON-LD 주입, 3D 위클리랜드 및 옵시디언 역동기화 (<strong>운영비 0원 · 467+커밋</strong>)</li>
         </ul>
       </div>
       <div>
         <div class="pf-mcard-stacks">
           <span class="pf-badge">Node.js</span>
-          <span class="pf-badge">Vite</span>
-          <span class="pf-badge">Claude Code / MCP</span>
+          <span class="pf-badge">Vite 8</span>
+          <span class="pf-badge">Scrapling</span>
+          <span class="pf-badge">Three.js</span>
           <span class="pf-badge">GitHub Actions</span>
-          <span class="pf-badge">Obsidian</span>
         </div>
         <div class="pf-mcard-actions">
           <a href="https://ldk-hub.github.io/ai-weekly/" class="pf-btn pf-btn--primary" target="_blank" rel="noopener">Live Service</a>
@@ -156,17 +156,18 @@ toc: false
       <span class="pf-detail-num">PROJECT 01</span>
       <h3 class="pf-detail-title">AI위클리 (AI Weekly) — 자율 AI 기술 신호 · 오픈소스 스타보드 · 벤치마크 플랫폼</h3>
       <div class="pf-detail-meta">
-        <span class="pf-meta-item">운영 기간: <strong>2026.07 ~ 현재 (MIT 오픈소스 포크 후 1인 기획·개발·운영)</strong></span>
-        <span class="pf-meta-item">핵심 구성: <strong>5대 탭 (인기 플러그인 · AI 뉴스 · 스타보드 620개 · 라운지 · 점유율/성능 NEW)</strong></span>
+        <span class="pf-meta-item">운영 기간: <strong>2026.07 ~ 현재 (MIT 오픈소스 포크 후 1인 기획·개발·운영 · 467+커밋 · 운영비 0원)</strong></span>
+        <span class="pf-meta-item">핵심 구성: <strong>6대 메인 탭 (30초 브리핑 · 인기 플러그인 · AI 뉴스 · 소셜 피드 · 스타보드 630개 · Benchmarks 2.0 콕핏) + 위클리랜드 3D</strong></span>
       </div>
       <p class="pf-detail-summary">
-        매일 쏟아지는 글로벌 AI 기술 신호와 Claude Code 생태계 오픈소스 성장세, 그리고 프론티어 LLM 점유율·벤치마크 지표를 
-        결정적(Deterministic) 수집기와 다단계 품질 게이트(<code>--validate</code>)로 정제하여 제공하는 무백엔드 정적 데이터 플랫폼입니다.
+        매일 쏟아지는 글로벌 AI 기술 신호와 현장 소셜 피드, Claude Code 생태계 실데이터 스타보드, 그리고 3출처 교차검증 프론티어 LLM 점유율·성능 콕핏을 
+        Scrapling 스텔스 수집기와 다단계 품질·보안 게이트(<code>--validate</code> · 14종 진입점 스캔)로 정제해 제공하는 운영비 0원 서버리스 데이터 플랫폼입니다.
       </p>
       <div class="pf-detail-actions">
         <a href="https://ldk-hub.github.io/ai-weekly/" class="pf-btn pf-btn--primary" target="_blank" rel="noopener">실서비스 방문 (Live)</a>
-        <a href="https://ldk-hub.github.io/ai-weekly/benchmarks" class="pf-btn pf-btn--secondary" target="_blank" rel="noopener">점유율·성능 탭 (NEW)</a>
-        <a href="/project/ai/ai-weekly-review/" class="pf-btn pf-btn--secondary">기술 개발기 &amp; UX 개편 리뷰</a>
+        <a href="https://ldk-hub.github.io/ai-weekly/briefing" class="pf-btn pf-btn--secondary" target="_blank" rel="noopener">오늘의 30초 브리핑</a>
+        <a href="https://ldk-hub.github.io/ai-weekly/benchmarks" class="pf-btn pf-btn--secondary" target="_blank" rel="noopener">Benchmarks 2.0 콕핏</a>
+        <a href="/project/ai/ai-weekly-review/" class="pf-btn pf-btn--secondary">기술 구축·운영기</a>
         <a href="https://github.com/ldk-hub/ai-weekly" class="pf-btn pf-btn--secondary" target="_blank" rel="noopener">GitHub 저장소</a>
       </div>
     </div>
@@ -174,81 +175,81 @@ toc: false
     <!-- Media Gallery -->
     <div class="pf-media-grid">
       <div class="pf-media-item">
-        <img src="/assets/images/ai-weekly/news-v2.png" alt="데일리 뉴스 피드">
-        <div class="pf-media-caption">[AI 뉴스] 3대 핵심 포인트 넘버 배지 &amp; 접이식 아코디언 심층 해설</div>
+        <img src="/assets/images/ai-weekly/screen_briefing.png" alt="오늘의 30초 브리핑">
+        <div class="pf-media-caption">[30초 브리핑] AI 뉴스 스토리 · 프론티어 코딩 vs 월 비용 레이더 · 급상승 도구 Top 3</div>
       </div>
       <div class="pf-media-item">
-        <img src="/assets/images/ai-weekly/starboard-v2.png" alt="스타보드 체급별 순위표">
-        <div class="pf-media-caption">[스타보드] 620개 OSS 대상 헤비급(10k+)·미들급(1k~10k)·라이트급(&lt;1k) 모멘텀 트래커</div>
+        <img src="/assets/images/ai-weekly/screen_benchmarks.png" alt="Benchmarks 2.0 파레토 콕핏">
+        <div class="pf-media-caption">[점유율·성능] 3출처 평균 점유율 · 19모델 파레토 가격-성능 매트릭스 · 5축 레이더 · 1:1 비교</div>
       </div>
       <div class="pf-media-item">
-        <img src="/assets/images/ai-weekly/plugins-v2.png" alt="트렌드 인덱싱">
-        <div class="pf-media-caption">[인기 플러그인] Rising/Classic 인덱스, #01~#03 스티커 &amp; 원클릭 미니 CLI 설치 칩</div>
+        <img src="/assets/images/ai-weekly/screen_starboard.png" alt="스타보드 체급별 순위표">
+        <div class="pf-media-caption">[스타보드] 630개 활성 OSS (메가 135 · 라이징 157 · 얼리 338) · 130일 실데이터 원장</div>
       </div>
     </div>
 
     <!-- STAR Highlights -->
     <div class="pf-star-block">
       <div class="pf-star-card">
-        <h4 class="pf-star-title">1. 결정적 수집기(Deterministic Collector) + 사실 필드 Hard Override로 환각 0% 격리</h4>
+        <h4 class="pf-star-title">1. Scrapling 최우선 결정적 수집 + 사실 필드 Hard Override로 메타 변조 0건 격리</h4>
         <div class="pf-problem">
           <span class="pf-label">Challenge</span>
           <p>
-            웹 크롤링부터 요약·메타데이터 생성까지 전 과정을 LLM에 위임할 경우, 네트워크 타임아웃이나 외부 DOM 변칙 시 파이프라인이 중단되고 가짜 URL·스타 수·날짜가 섞이는 환각(Hallucination) 발생.
+            웹 크롤링부터 요약·메타데이터 생성까지 전 과정을 LLM에 위임하면 봇 차단·타임아웃 시 파이프라인이 중단되고 가짜 URL·스타 수·발행일이 섞이는 메타 변조 발생.
           </p>
         </div>
         <div class="pf-solution">
           <span class="pf-label">Engineering Action &amp; Impact</span>
           <p>
-            8개 매체 크롤링·중복 제거·스키마 정규화는 <strong>Node.js 결정적 스크립트</strong>로 고정하고, 사실 필드(Stars, 원문 URL, 발행일, 작성자)는 크롤러 원본으로 <strong>강제 덮어쓰기(Hard Override)</strong>한 뒤 맥락 분류와 한국어 요약만 에이전트에 위임. 배포 전 <code>--validate</code> CLI 검증기로 포맷·문장 수·매체 쿼터를 강제하여 데이터 왜곡을 원천 차단.
+            10매체 뉴스·4채널 소셜 수집은 <strong>Scrapling 3단계 스텔스 크롤러(30분 캐시) + 세션 폴백</strong>과 Node.js 결정적 스크립트로 분리하고, 사실 필드(<code>url</code>, <code>publish_date</code>, <code>author_profile</code>)는 원본 수집 JSON으로 <strong>강제 덮어쓰기(Hard Override)</strong>. 7일 크로스데이 중복 필터와 <code>--validate</code> 게이트로 링크 404·메타 변조 0건 달성.
           </p>
         </div>
       </div>
 
       <div class="pf-star-card">
-        <h4 class="pf-star-title">2. 오픈소스 공급망 보안 정적 스캐너 (<code>scan-install-entry.js</code>) 도입</h4>
+        <h4 class="pf-star-title">2. 14종 설치 진입점 공급망 보안 정적 스캐너 (<code>scan-install-entry.js</code>) 도입</h4>
         <div class="pf-problem">
           <span class="pf-label">Challenge</span>
           <p>
-            급상승 오픈소스 중 <code>setup.py</code>나 <code>install.sh</code>에 하드코딩된 공인 IP로 원격 페이로드를 내려받아 <code>exec()</code>/<code>eval()</code>을 실행하는 공급망 악성 드로퍼 위험 존재.
+            급상승 오픈소스 중 <code>setup.py</code>나 <code>install.sh</code>에 하드코딩된 외부 C2 IP로 원격 페이로드를 내려받아 <code>exec(compile(...))</code>을 실행하는 공급망 악성 드로퍼 위험 존재.
           </p>
         </div>
         <div class="pf-solution">
           <span class="pf-label">Engineering Action &amp; Impact</span>
           <p>
-            큐레이션 후보의 설치 진입점 파일을 정적 분석하는 보안 스캐너를 파이프라인에 내장하여, <strong>실제 큐레이션 대상에서 악성 패키지 2건을 사전 탐지·격리 차단</strong>하고 안전한 도구만 인덱싱하도록 보호 계층 확립.
+            14종 설치 진입점과 파생 경로의 5대 위험 패턴(공인 IP·동적 실행·난독화 파이프·<code>curl|bash</code>·파일 읽기 실행)을 정적 분석하고 버전 문자열 오탐을 분리. <strong>실제 수집 후보였던 <code>tokentab/setup.py</code> 원격 C2 드로퍼를 사전 탐지·격리 차단</strong>.
           </p>
         </div>
       </div>
 
       <div class="pf-star-card">
-        <h4 class="pf-star-title">3. 620개 오픈소스 3체급 스타보드 &amp; 증빙(<code>evidence/</code>) 기반 점유율·성능 벤치마크</h4>
+        <h4 class="pf-star-title">3. 630개 활성 실데이터 스타보드(130일 원장) &amp; Benchmarks 2.0 3출처 교차검증 콕핏</h4>
         <div class="pf-problem">
           <span class="pf-label">Challenge</span>
           <p>
-            거대 오픈소스와 신생 프로젝트가 단일 순위표에 섞이면 초기 급성장 도구가 묻히고, AI 모델 성능/가격 비교 데이터가 출처 없이 흩어져 객관적 의사결정이 어려움.
+            과거 태그 혼입(<code>2026-07-20</code>)으로 14일치 스타 증감이 하루로 뭉개지는 시계열 왜곡과, 단일 LLM 리더보드 편향 및 갱신 중단 지표(<code>swebench.com</code>) 잔존 문제.
           </p>
         </div>
         <div class="pf-solution">
           <span class="pf-label">Engineering Action &amp; Impact</span>
           <p>
-            620개 리포지토리를 <strong>헤비급(10k+) · 미들급(1k~10k) · 라이트급(&lt;1k)</strong> 3체급 리그로 정규화해 주간 스타 유입 속도(Velocity)를 추적하고, Statcounter 리퍼럴 점유율 · LMArena 종합/코딩 Elo · OpenRouter 단가를 원본 증빙(<code>evidence/</code>)과 함께 통합한 <strong>점유율·성능(Benchmarks)</strong> 탭을 구축.
+            <code>observedDate</code> 재정렬·7일 속도 보정·공백 <code>backfill</code> 격리로 <strong>630개 활성(누적 717개) 3체급(메가 135·라이징 157·얼리 338)</strong> 정합성을 복구. 점유율 3출처(Similarweb·Trakkr·OpenRouter) 합 <code>100% ±0.15</code> 및 리더보드 3곳(LMArena·AA·LiveBench) 편차 <code>&lt;= 0.05</code>·KST TTL(21/30/45일) 게이트 위에 <strong>파레토 가격-성능 2D 매트릭스·5축 레이더·1:1 비교 콕핏</strong> 구축.
           </p>
         </div>
       </div>
 
       <div class="pf-star-card">
-        <h4 class="pf-star-title">4. 3초 스캐닝 정보 구조(Progressive Disclosure) &amp; 옵시디언 볼트 역동기화</h4>
+        <h4 class="pf-star-title">4. 30초 브리핑 · Vite 8 SSR/JSON-LD · 3D 위클리랜드 &amp; 자동화 테스트 13/13 PASS</h4>
         <div class="pf-problem">
           <span class="pf-label">Challenge</span>
           <p>
-            빽빽한 줄글 카드 나열로 인한 모바일 가독성 저하 및 일회성 웹 소비로 휘발되는 기술 인사이트 문제.
+            다중 탭에 흩어진 일일 핵심 신호의 탐색 피로도, SPA 정적 사이트의 검색 크롤러 인덱싱 한계 및 무인 배포 회귀 위험.
           </p>
         </div>
         <div class="pf-solution">
           <span class="pf-label">Engineering Action &amp; Impact</span>
           <p>
-            주황색 <strong>3대 핵심 포인트 넘버 배지(1, 2, 3)</strong>와 기본 접힘(<code>&lt;details&gt;</code>) 심층 해설, 한/영(<code>EN/KO</code>) 전환 및 로컬 북마크(<code>⭐ 저장</code>)를 적용하고, 배포 후 <code>npm run sync:obsidian</code>으로 로컬 옵시디언 지식 베이스에 자동 역동기화.
+            <strong>30초 브리핑(<code>/briefing</code>)</strong>과 Obsidian/Pearl 글래스 스킨, 빌드 타임 <strong>SSR 스냅샷·JSON-LD 자동 주입</strong>, 비공개 GA4 어드민(<code>/admin</code>), Three.js+Trystero 3D 위클리랜드를 통합하고 <strong>단위 테스트 11파일 13/13 PASS</strong> 및 코스터 물리엔진 회귀 검증 체계 확립.
           </p>
         </div>
       </div>

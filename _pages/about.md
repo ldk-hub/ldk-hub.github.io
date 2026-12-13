@@ -27,7 +27,7 @@ classes: wide
 | **🛡️ 장애 격리 & 가용성** | 데이터 누적으로 인한 목록 조회 API 지연(7~9초) 및 캐시 도입 시 단일 장애점(SPOF) 전이 위험 | • **커스텀 `CacheManager` & 백그라운드 헬스체크** 설계<br>• Redis 타임아웃/연결 실패 시 즉시 **`NoOpCache`(DB 직접 조회)**로 자동 폴백, 복구 감지 시 무중단 재활성화<br>• 외부 플랫폼(Meta oEmbed) 호출 한도·약관 제약 대응 **전역 레이트리밋 Fail-Open** 설계 | • 목록 API 응답 **7~9초 ➔ 0.3초 단축** (개발 환경 실측)<br>• 캐시 서버 다운 모의 테스트 장애 전파 **0건**<br>• 외부 API 한도 초과 시에도 캠페인 생성 중단 **0건** |
 | **🚀 실행계획 기반 DB 튜닝 & 배치 현대화** | 통계 차트 집계 및 페이징 `COUNT(*)` 쿼리의 풀 테이블 스캔으로 인한 DB CPU·커넥션 점유 급증 | • MySQL **`EXPLAIN` 실행계획 정밀 분석** 및 카디널리티 기반 복합·커버링 인덱스 재설계<br>• 무중단 온라인 DDL(**`ALGORITHM=INPLACE, LOCK=NONE`**) 적용 및 대량 삭제 Native Bulk 전환<br>• 단일 서버 크론을 **AWS EventBridge + Spring Batch 5** 청크 처리 구조로 전환 | • 차트 쿼리 스캔 행 수 **약 1/30 축소**<br>• 시스템 내 동일 페이징 풀스캔 병목 **8개소 일괄 정비**<br>• 통계 전용 API 무중단 전환 및 **레거시 약 3,800줄 제거** |
 | **🔒 멀티테넌트 인가 보안 & 데이터 무결성** | B2B SaaS 환경의 파라미터 조작(IDOR) 위협 차단, 전사 모의해킹 통과 및 동시 가입 경쟁 조건 방어 | • 컨트롤러 진입 전 리소스 소유권·세션을 일괄 검증하는 **단일 인가 인터셉터 계층** 구축<br>• JPA `AttributeConverter` 기반 민감 개인정보 **AES-256 컬럼 투명 암호화**<br>• 동시 가입 **TOCTOU DB 제약 차단**, 일회성 서명 토큰(재전송 방어), OTP 무작위 대입 레이트리밋 | • 전사 보안검수 및 모의해킹 지적사항 **전수 해소**<br>• 신규 캠페인 관리 서비스(2026.09 배포) 인증·소재 격리(`REQUIRES_NEW`) 및 **단위테스트 95개** 검증 |
-| **🤖 AI 엔지니어링 하네스 & 금융/클라우드 기반** | 요구사항 분석부터 테스트·코드 리뷰까지의 품질 표준화 및 이종 시스템(C++/Java, Oracle/PG) 간 정합성 보장 | • 개인 개발 환경 **Claude Code·MCP 엔지니어링 하네스**(도메인 스킬 10종·자동화 훅 4종) 구축<br>• 코스콤 **C++ 체결엔진 ↔ Java 미들웨어 JNI 연동** 및 구간별 트랜잭션 추적 웹 구축<br>• LG D&O **MS Azure HA 아키텍처** 및 **Oracle ➔ PostgreSQL** PL/SQL 표준 SQL 재작성 | • 팀 전체 PR 약 35%(**440건 작성·381건 머지**), 동료 PR **360건 리뷰**, 사내 위키 **70페이지+** 문서화<br>• **[AI위클리](https://ldk-hub.github.io/ai-weekly/)** 5대 탭(620개 OSS·벤치마크) 무인 자동화 및 공급망 악성 패키지 정적 차단 |
+| **🤖 AI 엔지니어링 하네스 & 금융/클라우드 기반** | 요구사항 분석부터 테스트·코드 리뷰까지의 품질 표준화 및 이종 시스템(C++/Java, Oracle/PG) 간 정합성 보장 | • 개인 개발 환경 **Claude Code·MCP 엔지니어링 하네스**(도메인 스킬 10종·자동화 훅 4종) 구축<br>• 코스콤 **C++ 체결엔진 ↔ Java 미들웨어 JNI 연동** 및 구간별 트랜잭션 추적 웹 구축<br>• LG D&O **MS Azure HA 아키텍처** 및 **Oracle ➔ PostgreSQL** PL/SQL 표준 SQL 재작성 | • 팀 전체 PR 약 35%(**440건 작성·381건 머지**), 동료 PR **360건 리뷰**, 사내 위키 **70페이지+** 문서화<br>• **[AI위클리](https://ldk-hub.github.io/ai-weekly/)** 6대 메인 탭(30초 브리핑·630개 활성 OSS·Benchmarks 2.0 콕핏) 무인 자동화 및 `tokentab` 공급망 악성코드 정적 차단 |
 
 ---
 
@@ -133,10 +133,10 @@ classes: wide
 
 ## 📁 대표 엔지니어링 포트폴리오 쇼케이스
 
-1. **[AI위클리 (AI Weekly)](https://ldk-hub.github.io/ai-weekly/)** *(2026.07 ~ 현재 · MIT 오픈소스 포크 후 1인 기획·개발·운영)*  
-   - **핵심 설계**: 8개 글로벌 매체 결정적 수집(Node.js)과 LLM 에이전트 큐레이션 분리, 사실 필드 Hard Override(환각 0%), 설치 진입점 정적 분석(`scan-install-entry.js`)으로 공급망 악성 패키지 2건 탐지·차단, CLI 다단계 품질 게이트(`--validate`).
-   - **라이브 5대 탭**: `🧩 인기 플러그인(Rising/Classic)` · `📰 AI 뉴스(3초 스캐닝 3대 배지 & 접이식 해설)` · `📈 스타보드(620개 오픈소스 헤비·미들·라이트 3체급 모멘텀)` · `💬 AI 라운지(Giscus 커뮤니티)` · `📊 점유율·성능(Statcounter 리퍼럴 점유율 & LMArena/OpenRouter 벤치마크)`.
-   - 🔗 [라이브 서비스](https://ldk-hub.github.io/ai-weekly/) · [GitHub 저장소](https://github.com/ldk-hub/ai-weekly) · [기술 개발기](/project/ai/ai-weekly-review/)
+1. **[AI위클리 (AI Weekly)](https://ldk-hub.github.io/ai-weekly/)** *(2026.07 ~ 현재 · MIT 오픈소스 포크 후 1인 기획·개발·운영 · 467+커밋 · 운영비 0원)*  
+   - **핵심 설계**: 10매체·4채널 시드 Scrapling 최우선 스텔스 수집(+세션 폴백)과 요약 분리, 사실 필드 Hard Override(메타 변조 0건), 14종 설치 진입점 정적 스캐너(`scan-install-entry.js`)로 `tokentab` 원격 C2 드로퍼 실제 차단, `--validate` 품질 게이트 및 단위 테스트 13/13 PASS.
+   - **라이브 서비스**: `⚡ 30초 브리핑` · `🧩 인기 플러그인(Rising/Classic)` · `📰 AI 뉴스(일 18건·누적 82일 1,368건)` · `💬 소셜 피드(누적 26일 469건)` · `📈 스타보드(630개 활성·130일 원장)` · `📊 점유율·성능(3출처 평균·19모델 파레토 콕핏·1:1 비교)` · `🎡 위클리랜드 3D`.
+   - 🔗 [라이브 서비스](https://ldk-hub.github.io/ai-weekly/) · [30초 브리핑](https://ldk-hub.github.io/ai-weekly/briefing) · [GitHub 저장소](https://github.com/ldk-hub/ai-weekly) · [기술 구축·운영기](/project/ai/ai-weekly-review/)
 
 2. **[bmad-2d-monitor](https://github.com/ldk-hub/bmad-2d-monitor)** *(2026.04 ~ 현재 · 1인 아키텍처 설계 및 풀스택 구현)*  
    - **핵심 설계**: Konva.js 2D Canvas 60FPS 렌더링 파이프라인(DOM 리플로우 병목 해소), 2.5D 동적 Y-Sorting 깊이 정렬, FSM 기반 자율 에이전트 상태 동기화, Spring AI & PostgreSQL `pgvector` 기반 사고 로그 벡터 유사도 검색.
