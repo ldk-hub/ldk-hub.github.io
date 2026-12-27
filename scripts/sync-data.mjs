@@ -366,6 +366,17 @@ async function main() {
     `ledgerDays=${starsMetrics.ledgerDays} models=${benchMetrics.modelsCount} sources=${benchMetrics.sourcesCount} ` +
     `news=${payload.aiWeekly.news.dailyCount} social=${payload.aiWeekly.social.dailyCount}`
   );
+
+  // 로컬 프로필 저장소(../ldk-hub/scripts/sync-readme.mjs) 존재 시 자동 동시 동기화 (--no-profile로 생략 가능)
+  const skipProfile = process.argv.includes('--no-profile');
+  const profileSyncScript = path.resolve(ROOT, '..', 'ldk-hub', 'scripts', 'sync-readme.mjs');
+  if (!skipProfile && fs.existsSync(profileSyncScript)) {
+    try {
+      execSync(`node "${profileSyncScript}"`, { stdio: 'inherit' });
+    } catch (err) {
+      console.warn(`[sync-data] 프로필 동기화 경고: ${err.message}`);
+    }
+  }
 }
 
 const isCli = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);

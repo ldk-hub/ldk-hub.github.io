@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "sync:data": "node scripts/sync-data.mjs",
+    "sync:profile": "node ../ldk-hub/scripts/sync-readme.mjs",
     "capture:screens": "node scripts/capture-ai-weekly.mjs",
     "build:client": "node scripts/clean-dist.mjs && vite build",
     "build:ssg": "node scripts/build-ssg.mjs",
