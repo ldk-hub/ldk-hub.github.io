@@ -1,0 +1,193 @@
+{
+  "syncedAt": "2026-12-27T11:09:52.836+09:00",
+  "syncedDate": "2026-12-27",
+  "sourceMode": "local",
+  "aiWeekly": {
+    "url": "https://ldk-hub.github.io/ai-weekly/",
+    "repoUrl": "https://github.com/ldk-hub/ai-weekly",
+    "commitsTotal": 574,
+    "designSystem": "v4 Pantone 2027 (Aqua Splash #85ced1 · Luminous Blue #1b3f8d)",
+    "operatingCost": "0원",
+    "stars": {
+      "updatedDate": "2026-12-26",
+      "metaTotal": 763,
+      "ledgerTotal": 727,
+      "activeCount": 523,
+      "dormantCount": 150,
+      "goneCount": 57,
+      "megaCount": 136,
+      "risingCount": 185,
+      "earlyCount": 202,
+      "ledgerDays": 144,
+      "firstDate": "2026-04-13",
+      "lastDate": "2026-12-26",
+      "topRising": [
+        {
+          "repo": "stablyai/orca",
+          "stars": 214592,
+          "delta7d": 20041,
+          "url": "https://github.com/stablyai/orca",
+          "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop,"
+        },
+        {
+          "repo": "morluto/rea",
+          "stars": 511318,
+          "delta7d": 7307,
+          "url": "https://github.com/morluto/rea",
+          "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:      "
+        },
+        {
+          "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+          "stars": 172432,
+          "delta7d": 7052,
+          "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+          "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms."
+        },
+        {
+          "repo": "mattpocock/skills",
+          "stars": 357817,
+          "delta7d": 5733,
+          "url": "https://github.com/mattpocock/skills",
+          "description": "Skills for Real Engineers. Straight from my .agents directory."
+        },
+        {
+          "repo": "affaan-m/ECC",
+          "stars": 329357,
+          "delta7d": 4626,
+          "url": "https://github.com/affaan-m/ECC",
+          "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development f"
+        }
+      ],
+      "ledgerSizeMb": 4.1
+    },
+    "news": {
+      "latestDate": "2026-12-26",
+      "dailyCount": 18,
+      "sourcesCount": 11,
+      "archiveDays": 82,
+      "archiveTotal": 1368,
+      "signalCounts": {
+        "research": 2,
+        "model": 3,
+        "devtool": 3,
+        "policy": 2,
+        "insight": 3,
+        "practice": 2,
+        "oss": 2,
+        "product": 1
+      }
+    },
+    "social": {
+      "latestDate": "2026-12-26",
+      "dailyCount": 16,
+      "archiveDays": 38,
+      "archiveTotal": 682
+    },
+    "plugins": {
+      "updatedDate": "2026-12-26",
+      "risingCount": 20,
+      "classicCount": 16,
+      "weeklyArchiveCount": 55
+    },
+    "benchmarks": {
+      "updatedAt": "2026-12-26",
+      "servicesCount": 6,
+      "modelsCount": 21,
+      "sourcesCount": 8,
+      "topModels": [
+        {
+          "name": "Claude Opus 5.6",
+          "provider": "Anthropic",
+          "composite": 93.9,
+          "coding": 94.8,
+          "arenaElo": 1494,
+          "inputPrice": 4,
+          "outputPrice": 20
+        },
+        {
+          "name": "Claude Fable 5.2",
+          "provider": "Anthropic",
+          "composite": 92,
+          "coding": 87.7,
+          "arenaElo": 1505,
+          "inputPrice": 8,
+          "outputPrice": 40
+        },
+        {
+          "name": "GPT-6.3 Astra",
+          "provider": "OpenAI",
+          "composite": 91.8,
+          "coding": 93,
+          "arenaElo": 1552,
+          "inputPrice": 8,
+          "outputPrice": 40
+        },
+        {
+          "name": "Gemini 4 Neon",
+          "provider": "Google",
+          "composite": 91,
+          "coding": 82.9,
+          "arenaElo": 1518,
+          "inputPrice": 3,
+          "outputPrice": 15
+        },
+        {
+          "name": "Claude Sonnet 5.6",
+          "provider": "Anthropic",
+          "composite": 89.3,
+          "coding": 89.8,
+          "arenaElo": 1492,
+          "inputPrice": 2,
+          "outputPrice": 10
+        }
+      ],
+      "topShares": [
+        {
+          "name": "ChatGPT",
+          "share": 33.47,
+          "color": "#10a37f"
+        },
+        {
+          "name": "Gemini",
+          "share": 17.13,
+          "color": "#4285f4"
+        },
+        {
+          "name": "DeepSeek",
+          "share": 16.47,
+          "color": "#4d6bfe"
+        },
+        {
+          "name": "Claude",
+          "share": 15.57,
+          "color": "#d97757"
+        },
+        {
+          "name": "Qwen · Hy4 · GLM 외",
+          "share": 14.03,
+          "color": "#0078d4"
+        },
+        {
+          "name": "Perplexity & Grok",
+          "share": 3.33,
+          "color": "#1fb8cd"
+        }
+      ]
+    },
+    "sanctuary": {
+      "title": "위클리 서울 (Weekly Seoul)",
+      "worldMeters": 4600,
+      "districts": 10,
+      "features": [
+        "1:1 실측 OSM 서울 10개 권역 HD 월드",
+        "서울 2호선 3D 운전실·객실 시뮬레이터",
+        "SEOUL-EV 하이퍼카 & 롤러코스터",
+        "4종 날씨·야간 한강 반사·AI 교통"
+      ]
+    },
+    "tests": {
+      "filesCount": 14,
+      "status": "PASS"
+    }
+  }
+}

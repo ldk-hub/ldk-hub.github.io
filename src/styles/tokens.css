@@ -1,0 +1,205 @@
+/* ==========================================================================
+   LDK Devlog v2 — Design Tokens (3-Layer Architecture)
+   Unified with AI Weekly v4 (Aqua Splash + Luminous Blue)
+   Layer 1: Primitive (--p-*)
+   Layer 2: Semantic (Dark default #060a11 / Light #f3f7fa)
+   Layer 3: Component (--nav-height, --container-max, --prose-max)
+   ========================================================================== */
+
+:root {
+  /* Layer 1: Primitive */
+  --p-ink-950: #060a11;
+  --p-ink-900: #0c121e;
+  --p-ink-850: #111a29;
+  --p-ink-800: #182538;
+  --p-ink-700: #23364f;
+  --p-ink-500: #5c7894;
+  --p-ink-400: #93aab9;
+  --p-ink-300: #b8c9d6;
+  --p-ink-200: #cfe0ea;
+  --p-ink-50:  #f1f7fa;
+
+  --p-paper-50:  #f3f7fa;
+  --p-paper-100: #e7f0f4;
+  --p-paper-200: #d6e4eb;
+  --p-paper-300: #bed2dc;
+  --p-paper-700: #455c69;
+  --p-paper-900: #0e1f29;
+
+  --p-aqua-200: #caf3f5;
+  --p-aqua-300: #a3e2e4;
+  --p-aqua-400: #85ced1;
+  --p-aqua-500: #5ce1e6;
+  --p-aqua-600: #0b6e78;
+  --p-aqua-700: #08545c;
+  --p-aqua-800: #063d44;
+
+  --p-blue-400: #73a5f8;
+  --p-blue-600: #1b3f8d;
+
+  --p-mint-400: #4ade80;
+  --p-mint-600: #15803d;
+  --p-amber-400: #f0b95b;
+  --p-amber-600: #9a5b08;
+  --p-rose-400: #f0758a;
+  --p-rose-600: #b91c42;
+
+  /* Local Korean-friendly typography (zero external font CDN) */
+  --p-font-sans: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --p-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Type scale */
+  --text-xs:   0.75rem;
+  --text-sm:   0.8125rem;
+  --text-base: 0.9375rem;
+  --text-md:   1rem;
+  --text-lg:   1.125rem;
+  --text-xl:   1.375rem;
+  --text-2xl:  1.75rem;
+  --text-3xl:  clamp(1.85rem, 3.4vw, 2.65rem);
+
+  /* Spacing (4px base) */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Radius */
+  --r-xs:   6px;
+  --r-sm:   10px;
+  --r-md:   14px;
+  --r-lg:   20px;
+  --r-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+
+  /* Z-layers */
+  --z-sticky: 30;
+  --z-drawer: 80;
+  --z-modal:  110;
+  --z-toast:  120;
+
+  /* Layer 3: Component */
+  --nav-height:    64px;
+  --container-max: 1200px;
+  --prose-max:     72ch;
+  --toc-width:     228px;
+}
+
+/* Layer 2: Semantic — Dark Default */
+:root,
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-canvas:        var(--p-ink-950);
+  --bg-elevated:      var(--p-ink-900);
+  --bg-surface:       var(--p-ink-850);
+  --bg-surface-hover: var(--p-ink-800);
+  --bg-subtle:        rgba(200, 214, 224, 0.05);
+  --bg-glass:         rgba(12, 18, 30, 0.80);
+  --bg-code:          #080f1a;
+  --bg-backdrop:      rgba(4, 8, 15, 0.76);
+  --dot-color:        rgba(133, 206, 209, 0.12);
+
+  --text-primary:     var(--p-ink-50);
+  --text-secondary:   var(--p-ink-200);
+  --text-muted:       var(--p-ink-400);
+  --text-inverse:     #051118;
+
+  --border-subtle:    rgba(184, 201, 214, 0.10);
+  --border-default:   rgba(184, 201, 214, 0.18);
+  --border-strong:    rgba(184, 201, 214, 0.30);
+  --border-accent:    rgba(92, 225, 230, 0.44);
+
+  --accent:           var(--p-aqua-400);
+  --accent-strong:    var(--p-aqua-500);
+  --accent-soft:      rgba(92, 225, 230, 0.13);
+  --accent-ink:       var(--p-aqua-200);
+
+  --info:             var(--p-blue-400);
+  --info-soft:        rgba(115, 165, 248, 0.14);
+  --mint:             var(--p-mint-400);
+  --mint-soft:        rgba(74, 222, 128, 0.12);
+  --amber:            var(--p-amber-400);
+  --amber-soft:       rgba(240, 185, 91, 0.13);
+  --rose:             var(--p-rose-400);
+  --rose-soft:        rgba(240, 117, 138, 0.13);
+
+  --shadow-sm:        0 1px 2px rgba(4, 9, 14, 0.40);
+  --shadow-md:        0 10px 28px rgba(4, 9, 14, 0.46);
+  --focus-ring:       0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--accent);
+
+  /* Syntax tokens (Dark) */
+  --hl-base:     #d5e3ec;
+  --hl-comment:  #758fa1;
+  --hl-keyword:  #73a5f8;
+  --hl-string:   #86efac;
+  --hl-number:   #f0b95b;
+  --hl-title:    #85ced1;
+  --hl-attr:     #cfe0ea;
+  --hl-literal:  #f0758a;
+  --hl-meta:     #93aab9;
+}
+
+/* Layer 2: Semantic — Light */
+html[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-canvas:        var(--p-paper-50);
+  --bg-elevated:      #ffffff;
+  --bg-surface:       #ffffff;
+  --bg-surface-hover: var(--p-paper-100);
+  --bg-subtle:        rgba(14, 31, 41, 0.045);
+  --bg-glass:         rgba(243, 247, 250, 0.86);
+  --bg-code:          #0d1624;
+  --bg-backdrop:      rgba(14, 31, 41, 0.48);
+  --dot-color:        rgba(11, 110, 120, 0.11);
+
+  --text-primary:     var(--p-paper-900);
+  --text-secondary:   #243d4a;
+  --text-muted:       var(--p-paper-700);
+  --text-inverse:     #ffffff;
+
+  --border-subtle:    rgba(14, 31, 41, 0.09);
+  --border-default:   rgba(14, 31, 41, 0.16);
+  --border-strong:    rgba(14, 31, 41, 0.28);
+  --border-accent:    rgba(11, 110, 120, 0.36);
+
+  --accent:           var(--p-aqua-600);
+  --accent-strong:    var(--p-aqua-700);
+  --accent-soft:      rgba(11, 110, 120, 0.10);
+  --accent-ink:       var(--p-aqua-800);
+
+  --info:             var(--p-blue-600);
+  --info-soft:        rgba(27, 63, 141, 0.09);
+  --mint:             var(--p-mint-600);
+  --mint-soft:        rgba(21, 128, 61, 0.09);
+  --amber:            var(--p-amber-600);
+  --amber-soft:       rgba(154, 91, 8, 0.10);
+  --rose:             var(--p-rose-600);
+  --rose-soft:        rgba(185, 28, 66, 0.09);
+
+  --shadow-sm:        0 1px 3px rgba(14, 31, 41, 0.06);
+  --shadow-md:        0 10px 28px rgba(14, 31, 41, 0.09);
+  --focus-ring:       0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--accent);
+
+  /* Code blocks stay high-contrast slate in both themes */
+  --hl-base:     #d5e3ec;
+  --hl-comment:  #8299aa;
+  --hl-keyword:  #82b1ff;
+  --hl-string:   #86efac;
+  --hl-number:   #f5c570;
+  --hl-title:    #85ced1;
+  --hl-attr:     #cfe0ea;
+  --hl-literal:  #f78ea0;
+  --hl-meta:     #9db3c2;
+}

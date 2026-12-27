@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://ldk-hub.github.io/sitemap.xml

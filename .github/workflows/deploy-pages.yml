@@ -1,0 +1,50 @@
+name: Deploy LDK Devlog to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  schedule:
+    # 매주 월요일 10:00 KST (01:00 UTC) AI위클리 최신 지표 자동 동기화 재배포
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+      - name: Install dependencies
+        run: npm ci
+      - name: Sync latest AI-Weekly telemetry
+        run: npm run sync:data
+      - name: Verify (unit tests, build, bundles, links, SEO, banned terms)
+        run: npm run verify
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

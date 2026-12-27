@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="LDK Devlog">
+  <rect width="64" height="64" rx="14" fill="#060a11"/>
+  <rect x="4" y="4" width="56" height="56" rx="11" fill="#0c121e" stroke="#85ced1" stroke-opacity="0.55" stroke-width="2"/>
+  <text x="32" y="40" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24" font-weight="700" fill="#85ced1">LD</text>
+</svg>
