@@ -10,11 +10,12 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
 concurrency:
-  group: pages
+  group: deploy-ldk-devlog-pages
   cancel-in-progress: true
 
 jobs:
@@ -46,5 +47,49 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Wait for legacy pages build and deployment (prevent README overwrite)
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node -e '
+            const repo = process.env.GITHUB_REPOSITORY;
+            const sha = process.env.GITHUB_SHA;
+            const token = process.env.GH_TOKEN;
+            const url = `https://api.github.com/repos/${repo}/actions/runs?head_sha=${sha}&per_page=20`;
+            const headers = {
+              Authorization: `Bearer ${token}`,
+              Accept: "application/vnd.github+json",
+              "User-Agent": "ldk-devlog-deploy-guard/1.0",
+            };
+            const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+            (async () => {
+              const deadline = Date.now() + 180_000;
+              while (Date.now() < deadline) {
+                const res = await fetch(url, { headers });
+                if (!res.ok) {
+                  console.log(`actions api HTTP ${res.status}, proceeding`);
+                  return;
+                }
+                const data = await res.json();
+                const legacy = (data.workflow_runs || []).filter(
+                  (r) => r.name === "pages build and deployment"
+                );
+                if (legacy.length === 0) {
+                  console.log("No legacy pages build and deployment detected. Deploying directly.");
+                  return;
+                }
+                const pending = legacy.some((r) => r.status !== "completed");
+                if (!pending) {
+                  console.log("Legacy pages build and deployment completed. Deploying v2 site on top.");
+                  await sleep(3000);
+                  return;
+                }
+                console.log("Waiting for legacy pages build and deployment to finish...");
+                await sleep(5000);
+              }
+              console.log("Timed out waiting for legacy workflow; proceeding to deploy.");
+            })();
+          '
       - id: deployment
         uses: actions/deploy-pages@v4
