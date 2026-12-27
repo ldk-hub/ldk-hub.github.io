@@ -102,11 +102,30 @@ export function slugifyHeading(text, used = new Map()) {
 
 export function preprocessMarkdown(raw) {
   let out = String(raw || '');
+  // 죽은 히트 카운터 외부 링크 래퍼 전체 제거 (이미지 단독 제거보다 먼저 실행)
+  out = out.replace(
+    /\[!\[[^\]]*\]\(https?:\/\/(?:hits\.dwyl\.io|hits\.seeyoufarm\.com)[^)]*\)\]\([^)]*\)/gi,
+    ''
+  );
+  // 죽은 히트 카운터 단독 이미지 제거(HTTP 혼합콘텐츠·404 유발)
+  out = out.replace(/!\[[^\]]*\]\(https?:\/\/(?:hits\.dwyl\.io|hits\.seeyoufarm\.com)[^)]*\)/gi, '');
   // Kramdown 인라인 속성 제거 (예: {:width="40%" height="40%"})
   out = out.replace(/\{:[^}\r\n]+\}/g, '');
-  // 죽은 히트 카운터 외부 뱃지(HTTP 혼합콘텐츠·404 유발) 제거
-  out = out.replace(/!\[[^\]]*\]\(https?:\/\/(?:hits\.dwyl\.io|hits\.seeyoufarm\.com)[^)]*\)/gi, '');
-  return out;
+
+  // 펜스 코드 블록 바깥의 원시 <script>/<\/script> 태그가 브라우저 HTML 파서를 삼키는 문제 방지
+  const lines = out.split(/\r?\n/);
+  let inFence = false;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (/^\s*```/.test(line)) {
+      inFence = !inFence;
+      continue;
+    }
+    if (!inFence && /<\/?script\b/i.test(line)) {
+      lines[i] = line.replace(/<(\/?script\b[^>]*)>/gi, '`<$1>`');
+    }
+  }
+  return lines.join('\n');
 }
 
 export function estimateReadingMinutes(markdownText) {

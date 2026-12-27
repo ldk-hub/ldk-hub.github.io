@@ -20,9 +20,9 @@ last_modified_at: 2026-12-27T10:30:00+09:00
 
 ## 1. 왜 브라우저 안에 23km × 23km 서울을 올렸나
 
-별도 게임 서버나 유료 타일 API 없이 **GitHub Pages 정적 웹(월 운영비 0원)** 위에서 실제 서울 도심을 차로 달리고 지하철 2호선을 직접 몰 수 있다면 어떨까요. [AI위클리(AI Weekly)](https://ldk-hub.github.io/ai-weekly/)의 3D 공간(`/sanctuary`)을 단순 테마파크 프로토타입에서 **실측 OpenStreetMap 기반 오픈월드 게임 「위클리 서울(Weekly Seoul)」**로 확장했습니다.
+별도 게임 서버나 유료 타일 API 없이 **GitHub Pages 정적 웹(월 운영비 0원)** 위에서 실제 서울 도심을 차로 달리고 지하철 2호선을 직접 몰 수 있다면 어떨까요. [AI위클리(AI Weekly)](https://ldk-hub.github.io/ai-weekly/)의 3D 공간(`/sanctuary`)을 단순 테마파크 프로토타입에서 <strong>실측 OpenStreetMap 기반 오픈월드 게임 「위클리 서울(Weekly Seoul)」</strong>로 확장했습니다.
 
-2026년 12월 15일 첫 서울 지형 커밋 이후 **29개 커밋** 동안 `sanctuary`·`weeklyland` 전용 **35개 JS 모듈(35,276줄)**을 구축했고, 현재 라이브 빌드에서 검증된 3D/오디오 에셋 **61종**과 자동화 회귀 테스트 **8개 스위트**가 통과합니다.
+2026년 12월 15일 첫 서울 지형 커밋 이후 **29개 커밋** 동안 `sanctuary`·`weeklyland` 전용 <strong>35개 JS 모듈(35,276줄)</strong>을 구축했고, 현재 라이브 빌드에서 검증된 3D/오디오 에셋 **61종**과 자동화 회귀 테스트 **8개 스위트**가 통과합니다.
 
 | 실측 도시 스케일 | 1:1 HD 권역 스트리밍 | 주행 · 랠리 · 지하철 | 코드 · 검증 규모 |
 | :---: | :---: | :---: | :---: |
@@ -278,7 +278,7 @@ export function resolveBridgeGuardrails(resolvedBridges, state, radius = 1.05) {
 
 - **🚗 위클리 서울 3D 라이브**: [https://ldk-hub.github.io/ai-weekly/sanctuary](https://ldk-hub.github.io/ai-weekly/sanctuary)
 - **📰 AI위클리 홈**: [https://ldk-hub.github.io/ai-weekly/](https://ldk-hub.github.io/ai-weekly/)
-- **📖 AI위클리 구축·운영기 포스트**: [https://ldk-hub.github.io/project/ai/ai-weekly-review/](https://ldk-hub.github.io/project/ai/ai-weekly-review/)
+- **📖 AI위클리 구축·운영기 포스트**: [AI위클리 구축·운영기](/project/ai/ai-weekly-review/)
 - **⭐ GitHub 저장소**: [https://github.com/ldk-hub/ai-weekly](https://github.com/ldk-hub/ai-weekly)
-- **💼 엔지니어링 포트폴리오**: [https://ldk-hub.github.io/portfolio/](https://ldk-hub.github.io/portfolio/)
-- **👤 개발자 소개 (About)**: [https://ldk-hub.github.io/about/](https://ldk-hub.github.io/about/)
+- **💼 엔지니어링 포트폴리오**: [엔지니어링 포트폴리오](/portfolio/)
+- **👤 개발자 소개 (About)**: [개발자 소개](/about/)

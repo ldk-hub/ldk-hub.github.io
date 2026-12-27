@@ -38,7 +38,7 @@ excerpt: "- 강사명 : 이동욱(조졸두)"
 ### 강사님 개발관련 추천    
   - 도서  
  1. 모던 자바 인액션 이책 강력히 추천  
-http://book.interpark.com/product/BookDisplay.do?_method=detail&sc.prdNo=312915546&gclid=Cj0KCQjwm9yJBhDTARIsABKIcGYmvVACX30dn-qUTi8dZjhq5vIvEVhYKHz5hDiQrC3EdhKOFQo9fYIaAnmmEALw_wcB  
+`http://book.interpark.com/product/BookDisplay.do?_method=detail&sc.prdNo=312915546` (종료된 도서 링크)  
 
  2. 마이크로서비스 도입 이렇게 한다.
  
@@ -57,10 +57,10 @@ https://techblog.woowahan.com/2527/
 공부할것 - tell don`t ask (TDA) 기법  
 
 TDD 무료 배포
-3. https://repo.yona.io/doortts/blog/issue/2
+3. `https://repo.yona.io/doortts/blog/issue/2` (종료된 참고 URL)
 
 4. 핀포인트 모니터링 예시 
-http://125.209.240.10:10123/main/ApiGateway@SPRING_BOOT/5m/2021-09-09-15-50-13?inbound=1&outbound=4&wasOnly=false&bidirectional=false  
+`http://125.209.240.10:10123/main/ApiGateway@SPRING_BOOT/5m/2021-09-09-15-50-13` (예제 주소)  
 
 4-1. 모니터링 오픈소스 추천 
  - 네이버 핀포인트  - 전체적인 형태모니터링  

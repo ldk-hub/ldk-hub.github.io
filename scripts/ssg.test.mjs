@@ -37,12 +37,28 @@ test('buildPermalink preserves legacy Jekyll URLs including Korean category', ()
   );
 });
 
-test('preprocessMarkdown strips Kramdown attributes and dead hit counter badges', () => {
-  const input = '![badge](http://hits.dwyl.io/test.svg)\n![img](https://example.com/a.png){:width="40%" height="40%"}';
+test('preprocessMarkdown strips Kramdown attributes, dead hit counter wrappers, and escapes bare script tags', () => {
+  const input = [
+    '[![Hits](https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=x)](https://hits.seeyoufarm.com)',
+    '[![HitCount](http://hits.dwyl.io/test.svg)](http://hits.dwyl.io/test/)',
+    '![img](https://example.com/a.png){:width="40%" height="40%"}',
+    '1. <script setup >',
+    '## 다음 헤딩',
+    '```vue',
+    '<script setup lang="ts">',
+    '```',
+  ].join('\n');
   const out = preprocessMarkdown(input);
+  assert.equal(out.includes('hits.seeyoufarm.com'), false);
   assert.equal(out.includes('hits.dwyl.io'), false);
   assert.equal(out.includes('{:width'), false);
   assert.equal(out.includes('https://example.com/a.png'), true);
+  assert.ok(out.includes('`<script setup >`'));
+  assert.ok(out.includes('```vue\n<script setup lang="ts">\n```'));
+
+  const renderer = createMarkdownRenderer();
+  const rendered = renderer.render(input);
+  assert.ok(rendered.toc.some((t) => t.text === '다음 헤딩'));
 });
 
 test('markdown renderer extracts TOC and emits code copy wrapper', () => {

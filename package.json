@@ -14,7 +14,8 @@
     "preview": "node scripts/dev-server.mjs --preview",
     "test:unit": "node --test scripts/ssg.test.mjs",
     "verify": "node scripts/verify.mjs",
-    "verify:e2e": "node scripts/verify.mjs --e2e"
+    "verify:e2e": "node scripts/verify.mjs --e2e",
+    "verify:live": "node scripts/verify.mjs --live"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

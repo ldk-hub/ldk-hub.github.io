@@ -109,9 +109,9 @@ Components 영역이  단위별로 개발하는 구현 영역이라보면됨.
 V-model 은 양방향으로 데이터바인딩 값을 주고받을 수 있다. 사용자입력값을 별도로 작성않고 키값만 알면됨.
 
 타입스크립트를 사용할 경우
-1. <script setup >
-2. <scirpt lang = “ts”>
-3. <script setup lang =“ts”>
+1. `<script setup>`
+2. `<script lang="ts">`
+3. `<script setup lang="ts">`
 
 
 ### 컴포지션API 
