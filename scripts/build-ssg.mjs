@@ -29,6 +29,9 @@ const LIVE_SYNC_PATH = path.join(ROOT, 'src', 'data', 'live-sync.json');
 export const SITE_URL = 'https://ldk-hub.github.io';
 export const SITE_NAME = 'LDK Devlog';
 export const SITE_DESC = '9년 차 시니어 백엔드·프로덕트 엔지니어 이동옥의 기술 블로그 및 포트폴리오. 실행계획 기반 DB 튜닝, 캐시 장애 격리, AI 데이터 파이프라인.';
+const GITHUB_PROFILE_URL = 'https://github.com/ldk-hub';
+const GITHUB_ICON_SVG = '<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>';
+const SEARCH_ICON_SVG = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>';
 
 export const BANNED_TERMS = [
   '프롬', 'Phrom', '로보어드바이저', 'FIDO', '곤지암', 'Quartz',
@@ -294,12 +297,14 @@ function renderHeader(currentPath) {
     </nav>
     <div class="header-actions">
       <button type="button" id="cmdk-open" class="icon-btn" aria-label="검색 열기 (단축키 Ctrl+K)">
-        <span>검색</span>
+        ${SEARCH_ICON_SVG}
+        <span class="hide-mobile">검색</span>
         <span class="kbd hide-mobile">⌘K</span>
       </button>
       <button type="button" id="theme-toggle" class="icon-btn" aria-label="라이트 모드로 전환" aria-pressed="false">
         <span class="theme-icon" aria-hidden="true">☀</span>
       </button>
+      <a href="${GITHUB_PROFILE_URL}" class="header-gh" target="_blank" rel="noopener noreferrer" aria-label="ldk-hub GitHub 프로필로 이동 (새 탭)">${GITHUB_ICON_SVG}<span>GitHub</span><span class="hide-mobile" aria-hidden="true">↗</span></a>
       <a href="https://ldk-hub.github.io/ai-weekly/" class="header-ext hide-mobile" target="_blank" rel="noopener noreferrer">AI위클리 ↗</a>
       <button type="button" id="mobile-menu-open" class="icon-btn hide-desktop" aria-label="메뉴 열기" aria-expanded="false">메뉴</button>
     </div>
@@ -312,6 +317,7 @@ function renderHeader(currentPath) {
       <button type="button" id="mobile-menu-close" class="icon-btn" aria-label="메뉴 닫기">닫기</button>
     </div>
     ${links}
+    <a href="${GITHUB_PROFILE_URL}" class="header-gh header-gh--block" target="_blank" rel="noopener noreferrer">${GITHUB_ICON_SVG}<span>GitHub @ldk-hub ↗</span></a>
     <a href="https://ldk-hub.github.io/ai-weekly/" class="header-ext" target="_blank" rel="noopener noreferrer">AI위클리 라이브 ↗</a>
   </div>
 </div>`;
@@ -510,6 +516,7 @@ function renderHomePage(posts, liveSync, portfolioData, assets) {
       <p class="hero-lead">9년 차 시니어 백엔드·프로덕트 엔지니어 이동옥의 기술 노트. MySQL 실행계획 튜닝, Redis NoOp 폴백, 멀티테넌트 인가 보안, 그리고 운영비 0원 AI 파이프라인 구축기를 담았습니다.</p>
       <div class="hero-actions">
         <a href="/portfolio/" class="btn btn-primary">포트폴리오 보기</a>
+        <a href="${GITHUB_PROFILE_URL}" class="btn btn-github" target="_blank" rel="noopener noreferrer">${GITHUB_ICON_SVG}<span>GitHub @ldk-hub ↗</span></a>
         <a href="/about/" class="btn btn-secondary">경력 · 소개</a>
         <a href="https://ldk-hub.github.io/ai-weekly/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">AI위클리 ↗</a>
       </div>
@@ -715,8 +722,8 @@ function renderPortfolioPage(portfolioData, liveSync, assets) {
     </div>
     <div class="pf-actions">
       <a href="https://ldk-hub.github.io/ai-weekly/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">AI위클리 라이브 ↗</a>
+      <a href="${GITHUB_PROFILE_URL}" class="btn btn-github" target="_blank" rel="noopener noreferrer">${GITHUB_ICON_SVG}<span>GitHub @ldk-hub ↗</span></a>
       <a href="/about/" class="btn btn-secondary">개발자 소개 · 경력</a>
-      <a href="https://github.com/ldk-hub" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       <a href="mailto:orm6711@gmail.com" class="btn btn-secondary">이메일 문의</a>
     </div>
   </section>
@@ -791,6 +798,7 @@ function renderAboutPage(aboutRaw, assets) {
         <p class="article-excerpt">${escapeHtml(data.description || '')}</p>
         <div class="pf-actions no-print">
           <a href="/portfolio/" class="btn btn-primary">기술 포트폴리오</a>
+          <a href="${GITHUB_PROFILE_URL}" class="btn btn-github" target="_blank" rel="noopener noreferrer">${GITHUB_ICON_SVG}<span>GitHub @ldk-hub ↗</span></a>
           <button type="button" class="btn btn-secondary" onclick="window.print()">이력서 인쇄</button>
         </div>
       </header>
@@ -881,6 +889,7 @@ function renderPostPage(post, prevPost, nextPost, relatedPosts, assets) {
       <div class="feedback-cta">
         <p>오타, 기술 의견, 협업 제안은 이메일 또는 GitHub 저장소 이슈로 편하게 남겨주세요.</p>
         <div class="pf-actions" style="margin-top:0">
+          <a href="${GITHUB_PROFILE_URL}" class="btn btn-github" target="_blank" rel="noopener noreferrer">${GITHUB_ICON_SVG}<span>GitHub @ldk-hub ↗</span></a>
           <a href="mailto:orm6711@gmail.com?subject=${encodeURIComponent(`[LDK Devlog] ${post.title}`)}" class="btn btn-secondary">이메일 보내기</a>
           <a href="https://github.com/ldk-hub/ldk-hub.github.io/issues" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">GitHub 이슈 ↗</a>
         </div>
@@ -941,8 +950,13 @@ function renderTaxonomyPage({ kind, title, desc, map, canonicalPath, assets }) {
 
   const bodyHtml = `<div class="container">
   <header class="page-head">
-    <h1 class="page-title">${escapeHtml(title)}</h1>
-    <p class="page-desc">${escapeHtml(desc)}</p>
+    <div class="page-head-row">
+      <div>
+        <h1 class="page-title">${escapeHtml(title)}</h1>
+        <p class="page-desc">${escapeHtml(desc)}</p>
+      </div>
+      <a href="${GITHUB_PROFILE_URL}" class="btn btn-github" target="_blank" rel="noopener noreferrer">${GITHUB_ICON_SVG}<span>GitHub @ldk-hub ↗</span></a>
+    </div>
     <div class="chip-group" style="margin-top:var(--space-5)">${chips}</div>
   </header>
   ${sections}
@@ -972,6 +986,7 @@ function render404Page(assets) {
   <p class="page-desc" style="margin-inline:auto">요청하신 주소가 이동되었거나 삭제되었습니다. 검색(⌘K)이나 홈에서 글을 찾아보세요.</p>
   <div class="pf-actions" style="justify-content:center">
     <a href="/" class="btn btn-primary">홈으로 돌아가기</a>
+    <a href="${GITHUB_PROFILE_URL}" class="btn btn-github" target="_blank" rel="noopener noreferrer">${GITHUB_ICON_SVG}<span>GitHub @ldk-hub ↗</span></a>
     <a href="/portfolio/" class="btn btn-secondary">포트폴리오 보기</a>
   </div>
 </div>`;
